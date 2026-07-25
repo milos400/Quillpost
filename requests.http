@@ -1,0 +1,41 @@
+### Health
+GET http://localhost:8000/health
+
+### List entries
+GET http://localhost:8000/api/v1/entries
+
+### List published entries
+GET http://localhost:8000/api/v1/entries?status=published
+
+### Search entries
+GET http://localhost:8000/api/v1/entries?q=morning
+
+### Create draft
+POST http://localhost:8000/api/v1/entries
+Content-Type: application/json
+
+{
+  "title": "Evening notes",
+  "body": "Captured a few lines before dinner.",
+  "status": "draft",
+  "mood": "calm",
+  "tags": ["evening"]
+}
+
+### Publish entry
+POST http://localhost:8000/api/v1/entries/01entrydemo0002/publish
+
+### Archive entry
+POST http://localhost:8000/api/v1/entries/01entrydemo0001/archive
+
+### Update entry
+PATCH http://localhost:8000/api/v1/entries/01entrydemo0002
+Content-Type: application/json
+
+{
+  "title": "Weekend notes",
+  "tags": ["plans", "weekend"]
+}
+
+### Delete entry
+DELETE http://localhost:8000/api/v1/entries/01entrydemo0002
